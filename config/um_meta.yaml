@@ -1,12 +1,12 @@
 u_wind_rho:
-  dims: [time, rho_lev, latitude, longitude]
+  dims: [time, rho_lev, latitude, lon_p]
   attrs:
     long_name: Eastward (U) wind component on Rho Levels
     units: m s-1
     standard_name: eastward_wind
 
 v_wind_rho:
-  dims: [time, rho_lev, latitude, longitude]
+  dims: [time, rho_lev, lat_p, longitude]
   attrs:
     long_name: Northward (V) wind component on Rho Levels
     units: m s-1
@@ -20,6 +20,12 @@ theta:
     standard_name: air_potential_temperature
 
 q:
+  dims: [time, theta_lev, latitude, longitude]
+  attrs:
+    long_name: Specific Humidity of Air on Theta Levels
+    units: kg kg-1
+
+q_1p5:
   dims: [time, latitude, longitude]
   attrs:
     long_name: Specific Humidity at 1.5 m
@@ -55,14 +61,14 @@ blayer_depth:
     standard_name: atmosphere_boundary_layer
 
 zonal_current:
-  dims: [time, latitude, longitude]
+  dims: [time, latitude, lon_p]
   attrs:
     long_name: Surface Zonal (Eastward) Sea Water Velocity
     units: m s-1
     standard_name: surface_eastward_sea_water_velocity
 
 merid_current:
-  dims: [time, latitude, longitude]
+  dims: [time, lat_p, longitude]
   attrs:
     long_name: Surface Meridional (Northward) Sea Water Velocity
     units: m s-1
@@ -296,11 +302,13 @@ vis_alb_scal:
   dims: [time, surface_tiles, latitude, longitude]
   attrs:
     long_name: Visable Albedo Scaling Factor
+  tiles: 16
 
 nir_alb_scal:
   dims: [time, surface_tiles, latitude, longitude]
   attrs:
     long_name: NIR Albedo Scaling Factor
+  tiles: 16
 
 ice_down_ssw:
   dims: [time, latitude, longitude]
@@ -440,14 +448,14 @@ sen_heat:
     units: W m-2
 
 surf_wind_u_stress:
-  dims: [time, latitude, longitude]
+  dims: [time, theta_lev, latitude, lon_p]
   attrs:
     long_name: X-Component of Surface and Boundary Layer Wind Stress
     units: N m-2
     standard_name: surface_downward_eastward_stress
 
 surf_wind_v_stress:
-  dims: [time, latitude, longitude]
+  dims: [time, theta_lev, lat_p, longitude]
   attrs:
     long_name: Y-Component of Surface and Boundary Layer Wind Stress
     units: N m-2
@@ -468,21 +476,21 @@ wind_mix_energy:
     standard_name: wind_mixing_energy_flux_into_sea_water
 
 u_wind_10:
-  dims: [time, latitude, longitude]
+  dims: [time, lat_p, lon_p]
   attrs:
     long_name: Eastward (U) Wind Speed at 10 m
     units: m s-1
     standard_name: eastward_wind
 
 v_wind_10:
-  dims: [time, latitude, longitude]
+  dims: [time, lat_p, lon_p]
   attrs:
     long_name: Northward (V) Wind Speed at 10 m
     units: m s-1
     standard_name: northward_wind
 
 wind_speed_10:
-  dims: [time, latitude, longitude]
+  dims: [time, lat_p, lon_p]
   attrs:
     long_name: Wind Speed at 10 m (B Grid)
     units: m s-1
@@ -739,12 +747,14 @@ sublim_tile:
   attrs:
     long_name: Sumblimation Moisture Flux on Tiles
     units: kg m-2 s-1
+  tiles: 16
 
 pet_tile:
   dims: [time, surface_tiles, latitude, longitude]
   attrs:
     long_name: Potential Evaporation on Tiles
     units: kg m-2 s-1
+  tiles: 16
 
 shear_bl_ind:
   dims: [time, latitude, longitude]
@@ -758,31 +768,31 @@ seaice_sumblim:
     units: kg m-2 s-1
 
 neutral_u_wind_10:
-  dims: [time, latitude, longitude]
+  dims: [time, lat_p, lon_p]
   attrs:
     long_name: 10 METRE NEUTRAL WIND U-COMP B GRID
     units: m s-1
 
 neutral_v_wind_10:
-  dims: [time, latitude, longitude]
+  dims: [time, lat_p, lon_p]
   attrs:
     long_name: 10 METRE NEUTRAL WIND V-COMP B GRID
     units: m s-1
 
 neutral_wind_speed_10:
-  dims: [time, latitude, longitude]
+  dims: [time, lat_p, lon_p]
   attrs:
     long_name: 10 METRE NEUTRAL WIND SPEET B GRID
     units: m s-1
 
 surf_pseudo_u_stress:
-  dims: [time, latitude, longitude]
+  dims: [time, latitude, lon_p]
   attrs:
     long_name: X Component of Surface Pseudostress
     units: m2 s-2
 
 surf_pseudo_v_stress:
-  dims: [time, latitude, longitude]
+  dims: [time, lat_p, longitude]
   attrs:
     long_name: Y Component of Surface Pseudostress
     units: m2 s-1
@@ -850,6 +860,7 @@ dust_frict_tile:
   attrs:
     long_name: Dust Friction Velocity on Tiles
     units: m s-1
+  tiles: 16
 
 dust_dep:
   dims: [time, latitude, longitude]
@@ -1430,6 +1441,7 @@ sub_temp_tile:
   attrs:
     long_name: Temperature of Tiled Bedrock Subsurface Under Elevated Tiles
     units: K
+  tiles: 16
 
 snow_mass_balance:
   dims: [time, surface_tiles, latitude, longitude]
@@ -1510,9 +1522,9 @@ soil_resp:
     units: kgC m-2 yr-1
 
 dist_frac:
-  dims: [time, PFTs, latitude, longitude]
+  dims: [time, latitude, longitude]
   attrs:
-    long_name: Disturbed Fraction of Vegetation on PFTs
+    long_name: Disturbed Fraction of Vegetation
 
 total_cpool:
   dims: [time, latitude, longitude]
@@ -1948,19 +1960,19 @@ gpp_triffid:
     units: kgC m-2 yr-1
 
 river_water:
-  dims: [time, latitude, longitude]
+  dims: [time, lat_r, lon_r]
   attrs:
     long_name: Total River Water Storage
     units: kg
 
 outflow:
-  dims: [time, latitude, longitude]
+  dims: [time, lat_r, lon_r]
   attrs:
     long_name: Gridbox Outflow
     units: kg s-1
 
 inflow:
-  dims: [time, latitude, longitude]
+  dims: [time, lat_r, lon_r]
   attrs:
     long_name: Gridbox Inflow
     units: kg s-1
@@ -1972,7 +1984,7 @@ river_outflow:
     units: kg m-2 s-1
 
 inland_basin_trip:
-  dims: [time, latitude, longitude]
+  dims: [time, lat_r, lon_r]
   attrs:
     long_name: Inland Basin Flow on Trip Grid
     units: kg s-1
@@ -2120,25 +2132,25 @@ moist_flux_v:
     units: kg m-2 s-1
 
 atm_co2:
-  dims: [time, latitude, longitude]
+  dims: [time]
   attrs:
     long_name: Atmospheric CO2 Burden (GtC)
     units: GtC
 
 atm_co2_mass:
-  dims: [time, latitude, longitude]
+  dims: [time]
   attrs:
     long_name: Atmospheric CO2 Burden (kgCO2)
     units: kgCO2
 
 co2_conc:
-  dims: [time, latitude, longitude]
+  dims: [time]
   attrs:
     long_name: Atmospheric CO2 Concentration
     units: ppmv
 
 co2_mmr:
-  dims: [time, latitude, longitude]
+  dims: [time]
   attrs:
     long_name: CO2 Mass Mixing Ratio
     units: kg kg-1

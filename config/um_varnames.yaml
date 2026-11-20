@@ -82,7 +82,7 @@ UM_m01s03i235_vn1302: seaice_lat_heat
 UM_m01s03i236_vn1302: tas
 UM_m01s03i236_vn1302_1: tas_min
 UM_m01s03i236_vn1302_2: tas_max
-UM_m01s03i237_vn1302: q
+UM_m01s03i237_vn1302: q_1p5
 UM_m01s03i245_vn1302: relhum
 UM_m01s03i258_vn1302: melt_heat_flux
 UM_m01s03i261_vn1302: gpp

@@ -593,13 +593,9 @@ def get_coords_dict(dims, coords, no_samples, max_atm_lev):
             coord = _atm_coords("rho")[:max_atm_lev]
         elif dim == "theta_lev":
             coord = _atm_coords("theta")[:max_atm_lev]
-        elif dim == "latitude":
+        elif (dim == "latitude") or (dim == "lat_p") or (dim == "lat_r"):
             coord = coords["latitude"]
-        elif dim == "longitude":
-            coord = coords["longitude"]
-        elif dim == "lat_p":
-            coord = coords["latitude"]
-        elif dim == "lon_p":
+        elif (dim == "longitude") or (dim == "lon_p") or (dim == "lon_r"):
             coord = coords["longitude"]
         elif dim == "p_levs":
             coord = coords["air_pressure"]
