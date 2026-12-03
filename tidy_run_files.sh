@@ -2,7 +2,7 @@
 set -euo pipefail
 
 DRY_RUN=0
-RUN_DIR="run"
+RUN_DIR="/gws/ssde/j25b/mh_gsp/STASH_Processing/run"
 
 usage() {
   echo "Usage: $0 [-n|--dry-run] [run_dir]"
