@@ -119,6 +119,11 @@ def delete_checksums(suite_path):
 
 
 if __name__ == "__main__":
+    run_arch_clean = input("Did you run globus_transfer_status.sh on Cirrus [y/n]? ")
+    if run_arch_clean == "n":
+        print("Run globus_transfer_staus.sh on Cirrus before sorting model output")
+        sys.exit()
+        
     suite = input("Enter suite: ").strip()
     all_suites = umstash.available_suites()
     if suite not in all_suites:
